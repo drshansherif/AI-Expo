@@ -1,0 +1,85 @@
+{
+  "name": "NEURAL-CLAW 2K26",
+  "short_name": "NEURAL-CLAW",
+  "description": "Multi-role event management operating system for NEURAL-CLAW 2K26",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#050505",
+  "background_color": "#050505",
+  "icons": [
+    {
+      "src": "/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": ["productivity", "business"],
+  "screenshots": [
+    {
+      "src": "/screenshot-1.png",
+      "sizes": "540x720",
+      "type": "image/png",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "/screenshot-2.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "View Tickets",
+      "short_name": "Tickets",
+      "description": "View your event tickets",
+      "url": "/?role=attendee",
+      "icons": [
+        {
+          "src": "/icon-ticket.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Booth Marketplace",
+      "short_name": "Booths",
+      "description": "Browse booth marketplace",
+      "url": "/?role=exhibitor",
+      "icons": [
+        {
+          "src": "/icon-booth.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Admin Dashboard",
+      "short_name": "Admin",
+      "description": "Access admin dashboard",
+      "url": "/?role=admin",
+      "icons": [
+        {
+          "src": "/icon-admin.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "prefer_related_applications": false
+}
