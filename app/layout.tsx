@@ -1,11 +1,7 @@
-'use client'
-
 import type { Metadata } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
-import { ThemeProvider } from 'next-themes'
-import { RoleProvider } from '@/hooks/useRole'
-import { OSStateProvider } from '@/hooks/useOSState'
+import { Providers } from '@/app/providers'
 import './globals.css'
 
 const _geist = Geist({ subsets: ["latin"] });
@@ -71,33 +67,11 @@ export default function RootLayout({
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
       </head>
       <body className="font-sans antialiased dark">
-        <ThemeProvider attribute="class" defaultTheme="dark" forcedTheme="dark">
-          <RoleProvider>
-            <OSStateProvider>
-              {children}
-              <Analytics />
-              <ServiceWorkerRegister />
-            </OSStateProvider>
-          </RoleProvider>
-        </ThemeProvider>
+        <Providers>{children}</Providers>
+        <Analytics />
       </body>
     </html>
   )
 }
 
-// Service worker registration component
-function ServiceWorkerRegister() {
-  if (typeof window !== 'undefined') {
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker
-        .register('/sw.js')
-        .then((registration) => {
-          console.log('[v0] Service Worker registered:', registration)
-        })
-        .catch((error) => {
-          console.error('[v0] Service Worker registration failed:', error)
-        })
-    }
-  }
-  return null
-}
+
